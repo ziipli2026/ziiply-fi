@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
   const headers = { 'Cache-Control': 'private, no-store' };
-  if (!(await authenticated(request))) {
+  if (!(await authenticated(request, { allowBetaProxy: true }))) {
     return new NextResponse('Unauthorized', { status: 401, headers });
   }
 

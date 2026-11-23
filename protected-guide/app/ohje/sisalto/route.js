@@ -4,7 +4,7 @@ export const runtime='nodejs';
 export const dynamic='force-dynamic';
 export async function GET(request){
  const desktop=new URL(request.url).searchParams.get('versio')==='desktop';
- if(!(await authenticated(request))) return NextResponse.redirect(new URL(desktop?'/?versio=desktop':'/',request.url));
+ if(!(await authenticated(request, { allowBetaProxy: true }))) return NextResponse.redirect(new URL(desktop?'/?versio=desktop':'/',request.url));
  const pageKey=desktop?'desktop':'mobile';
  const rows=await sql`SELECT html FROM guide_pages WHERE page_key=${pageKey} LIMIT 1`;
  if(!rows.length) return new NextResponse('Ohjetta ei ole vielä tuotu.',{status:503});
